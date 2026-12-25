@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+# personal settings and cohort-specific helpers
+config.local.sh
+local/
+# never commit sample-level data
+work/
+samples.tsv
+*.samples.tsv
+samples*.txt
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf*
+*.gvcf*
+*.xlsx
+!examples/*

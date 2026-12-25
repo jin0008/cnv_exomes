@@ -1,0 +1,4 @@
+sample	bam	kit	sex	family	call	gvcf
+S01	bam/S01.bam	twist_exome_2	F	FAM1	yes	gvcf/S01.g.vcf.gz
+S02	bam/S02.bam	twist_exome_2	M	FAM1	reference	
+S03	bam/S03.bam				yes	
