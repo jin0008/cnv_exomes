@@ -11,7 +11,7 @@ W = sys.argv[1]
 
 
 def rd(p):
-    return pd.read_csv(p, sep="\t", dtype={"sample": str}, low_memory=False)
+    return pd.read_csv(p, sep="\t", dtype={"sample": str, "ACMG_class": "Int64"}, low_memory=False)
 
 
 a = rd(f"{W}/results/cnv_all.tsv")
@@ -41,5 +41,5 @@ with pd.ExcelWriter(out, engine="openpyxl") as w:
         ws.auto_filter.ref = ws.dimensions
         for i, c in enumerate(d.columns, 1):
             ws.cell(1, i).font = Font(bold=True)
-            ws.column_dimensions[get_column_letter(i)].width = 40 if c in ("genes", "qc_note", "flags") else max(10, len(c) + 3)
+            ws.column_dimensions[get_column_letter(i)].width = 40 if c in ("genes", "qc_note", "flags", "exons", "OMIM") else max(10, len(c) + 3)
 print(out, {k: len(v) for k, v in sheets.items()})

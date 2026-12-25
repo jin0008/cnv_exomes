@@ -13,6 +13,8 @@
 : "${BLACKLIST:=$REFS/blacklist.hg38.bed.gz}"
 : "${MANE:=$REFS/MANE.GRCh38.gtf.gz}"
 : "${DGV:=}"                      # optional: hg38 variants table from dgv.tcag.ca, may be gzipped
+: "${GNOMAD_SV:=$([ ! -s "$REFS/gnomad_sv.hg38.tsv.gz" ] || echo "$REFS/gnomad_sv.hg38.tsv.gz")}"   # optional: from get_resources.sh gnomad
+: "${ANNOTSV:=}"                  # optional: AnnotSV folder, for the OMIM and ACMG_class columns
 : "${GENE_PANEL_BED:=}"           # optional: BED of genes of interest, sets the panel_gene column
 
 # ---- software -------------------------------------------------------------

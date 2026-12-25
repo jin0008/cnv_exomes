@@ -129,6 +129,25 @@ gCNV를 돌리지 않으면 HIGH가 나오지 않으므로 MEDIUM과 LOW도 보�
 원인 CNV가 COMMON_COHORT로 빠질 수 있으니, 관심 유전자는 `cnv_all.tsv`에서 직접 찾아보세요.
 관심 유전자 BED를 `config.local.sh`의 `GENE_PANEL_BED`에 적으면 따로 시트가 만들어집니다.
 
+### Annotation 열
+
+유전자 열 옆에 네 열이 붙습니다. 유전자가 여러 개여도 CNV 하나는 항상 한 줄입니다.
+
+| 열 | 내용 | 필요한 것 |
+|---|---|---|
+| `exons` | call에 들어가는 MANE Select transcript의 exon. `GENE:ex2-5/12`는 전체 12개 중 2번부터 5번 | 없음 |
+| `OMIM` | call이 coding 영역에 걸치는 유전자의 OMIM 질환과 유전 양식 | AnnotSV |
+| `gnomad_af` | 맞는 gnomAD v4.1 SV의 전체 빈도(total AF). 빈칸은 맞는 것이 없다는 뜻 | `bash get_resources.sh gnomad` (1.35 GB 다운로드) |
+| `ACMG_class` | 1 benign, 2 likely benign, 3 uncertain, 4 likely pathogenic, 5 pathogenic | AnnotSV |
+
+- gnomAD는 종류(DEL, DUP)가 같고 capture bin이 서로 절반 이상 겹치는 variant 중 가장 높은 빈도를 적습니다.
+  Multiallelic CNV는 들어 있지 않습니다.
+- 실제 절단점은 capture된 exon 사이 어딘가에 있고, target이 없는 exon은 볼 수 없습니다. 번호에는 UTR exon도 포함됩니다.
+- `ACMG_class`는 AnnotSV가 위치와 종류만 보고 자동으로 계산합니다. call이 진짜인지(그것은 tier)나 환자의
+  표현형은 반영하지 않습니다. 4와 5는 직접 확인하세요. 특히 한 유전자 안의 duplication은 주의가 필요합니다.
+- 이 열들은 tier를 바꾸지 않습니다.
+- [AnnotSV](https://github.com/lgmgeo/AnnotSV)는 따로 설치하고, 폴더를 `config.local.sh`의 `ANNOTSV`에 적습니다.
+
 ## 주의
 
 - bin이 3개보다 적은 CNV는 신뢰하기 어렵고, 실제 단일 exon 결실도 자주 놓칩니다.

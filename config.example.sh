@@ -5,3 +5,4 @@
 # : "${DGV:=/path/to/GRCh38_hg38_variants.txt}"
 # : "${GENE_PANEL_BED:=/path/to/my_genes.hg38.bed}"
 # : "${GCNV_JOBS:=4}"
+# : "${ANNOTSV:=$HOME/AnnotSV}"

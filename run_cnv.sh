@@ -172,6 +172,8 @@ if has combine; then
   opt=(); for v in segdup:SEGDUP mappability:MAPPABILITY blacklist:BLACKLIST centromere:CENTROMERE dgv:DGV mane:MANE panel:GENE_PANEL_BED; do
     n=${v#*:}; [ -z "${!n}" ] || opt+=("--${v%:*}" "${!n}"); done
   "$PY" combine_calls.py --work "$WORK" --callers $CALLERS --min-gcnv-n "$MIN_GCNV_N" --min-cnmops-n "$MIN_CNMOPS_N" "${opt[@]}" $INCOMPLETE
+  opt=(); for v in mane:MANE gnomad:GNOMAD_SV annotsv:ANNOTSV; do n=${v#*:}; [ -z "${!n}" ] || opt+=("--${v%:*}" "${!n}"); done
+  "$PY" annotate_calls.py --work "$WORK" "${opt[@]}"
   "$PY" export_xlsx.py "$WORK"
 fi
 say "finished"

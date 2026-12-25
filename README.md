@@ -160,6 +160,26 @@ sample that share at least half of the shorter call are joined.
 | GCNV_MANY_RAW | more than 200 raw gCNV calls, or more than 35 with QS > 20 (Babadi et al.). Not used if it applies to most samples of the kit | at most MEDIUM |
 | NO_GCNV | no gCNV calls for this kit | at most MEDIUM |
 
+### Annotation columns
+
+Four columns stand beside the genes. One call is always one row, whatever the number of genes.
+
+| Column | Content | Needs |
+|---|---|---|
+| `exons` | exons of the MANE Select transcript inside the call: `GENE:ex2-5/12` is exons 2 to 5 of 12 | nothing more |
+| `OMIM` | OMIM diseases and inheritance of the genes whose coding part the call touches | AnnotSV |
+| `gnomad_af` | total allele frequency (AF) of the matching gnomAD v4.1 SV. Empty: no match | `bash get_resources.sh gnomad` (1.35 GB download) |
+| `ACMG_class` | 1 benign, 2 likely benign, 3 uncertain, 4 likely pathogenic, 5 pathogenic | AnnotSV |
+
+- A gnomAD variant matches if it has the same type and shares at least half of the capture bins with the
+  call, both ways. Of several matches the highest AF is shown. Multiallelic CNV sites are not included.
+- The real breakpoints lie somewhere between the captured exons, and exons without a target are not seen.
+  UTR exons count in the numbering.
+- `ACMG_class` is computed by AnnotSV from the position and type alone. It says nothing about whether the
+  call is real (that is the tier), nor about the phenotype. Check class 4 and 5 by hand, above all
+  duplications inside one gene.
+- None of these columns changes the tier.
+
 In a set of patients with the same disease, COMMON_COHORT can hide a recurrent disease CNV. Look up
 your genes in `cnv_all.tsv` whatever their rank.
 
@@ -169,6 +189,8 @@ your genes in `cnv_all.tsv` whatever their rank.
   workbook, one of them (`panel_DEL_review`) with weak one- and two-exon deletions that missed the
   cut-offs. They are signals to confirm by another method, not calls.
 - `DGV`: the hg38 variants table from [dgv.tcag.ca](http://dgv.tcag.ca/dgv/app/downloads), for COMMON_DGV.
+- `ANNOTSV`: folder of an [AnnotSV](https://github.com/lgmgeo/AnnotSV) installation with its human annotation
+  files, for `OMIM` and `ACMG_class`.
 - `GCNV_JOBS`, `GCNV_THREADS`, `CPU_JOBS`, `COUNT_JOBS`: lower them if memory runs out.
 
 ## Limits
@@ -181,7 +203,7 @@ your genes in `cnv_all.tsv` whatever their rank.
 ## Tests
 
 ```bash
-python3 tests/test_combine.py && python3 tests/test_input.py
+python3 tests/test_combine.py && python3 tests/test_input.py && python3 tests/test_annotate.py
 ```
 
 ## Privacy
