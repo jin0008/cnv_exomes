@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 # personal settings and cohort-specific helpers
 config.local.sh
+resources/
 local/
 # never commit sample-level data
 work/

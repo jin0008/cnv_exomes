@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Downloads the public hg38 annotation files (about 15 MB) into resources/. Files that exist are kept.
 # With the argument gnomad also the gnomAD SV frequencies: a 1.35 GB download, of which a small table is kept.
+# Set GNOMAD_SITES to a file path to keep the download too.
 set -euo pipefail
 cd "$(dirname "$0")"; source ./config.sh
 if [ -d "$CONDA/envs/$TOOLS_ENV" ]; then export PATH="$CONDA/envs/$TOOLS_ENV/bin:$PATH"; fi
@@ -27,7 +28,9 @@ fi
 [ -s blacklist.hg38.bed.gz ] || { get https://github.com/Boyle-Lab/Blacklist/raw/master/lists/hg38-blacklist.v2.bed.gz > t; mv t blacklist.hg38.bed.gz; }
 [ -s MANE.GRCh38.gtf.gz ] || { get https://ftp.ncbi.nlm.nih.gov/refseq/MANE/MANE_human/release_1.3/MANE.GRCh38.v1.3.refseq_genomic.gtf.gz > t; mv t MANE.GRCh38.gtf.gz; }
 if [ "${1:-}" = gnomad ] && [ ! -s gnomad_sv.hg38.tsv.gz ]; then      # total AF of DEL and DUP that passed the gnomAD filters
-  curl -fL --retry 3 -C - -o gnomad_sites.bed.gz https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/genome_sv/gnomad.v4.1.sv.sites.bed.gz
-  gzip -dc gnomad_sites.bed.gz | gnomad_table | gzip > t && mv t gnomad_sv.hg38.tsv.gz && rm gnomad_sites.bed.gz
+  sites=${GNOMAD_SITES:-$PWD/gnomad.v4.1.sv.sites.bed.gz}
+  gzip -t "$sites" 2> /dev/null || curl -fL --retry 3 -C - -o "$sites" https://storage.googleapis.com/gcp-public-data--gnomad/release/4.1/genome_sv/gnomad.v4.1.sv.sites.bed.gz
+  gzip -dc "$sites" | gnomad_table | gzip > t && mv t gnomad_sv.hg38.tsv.gz
+  [ -n "$GNOMAD_SITES" ] || rm "$sites"
 fi
 ls -l

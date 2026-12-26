@@ -189,6 +189,8 @@ your genes in `cnv_all.tsv` whatever their rank.
   workbook, one of them (`panel_DEL_review`) with weak one- and two-exon deletions that missed the
   cut-offs. They are signals to confirm by another method, not calls.
 - `DGV`: the hg38 variants table from [dgv.tcag.ca](http://dgv.tcag.ca/dgv/app/downloads), for COMMON_DGV.
+- `GNOMAD_SITES`: file path where `get_resources.sh gnomad` keeps the full gnomAD SV file. By default only a
+  small table (10 MB) is kept.
 - `ANNOTSV`: folder of an [AnnotSV](https://github.com/lgmgeo/AnnotSV) installation with its human annotation
   files, for `OMIM` and `ACMG_class`.
 - `GCNV_JOBS`, `GCNV_THREADS`, `CPU_JOBS`, `COUNT_JOBS`: lower them if memory runs out.

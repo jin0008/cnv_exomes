@@ -145,6 +145,7 @@ gCNV를 돌리지 않으면 HIGH가 나오지 않으므로 MEDIUM과 LOW도 보�
 - 실제 절단점은 capture된 exon 사이 어딘가에 있고, target이 없는 exon은 볼 수 없습니다. 번호에는 UTR exon도 포함됩니다.
 - `ACMG_class`는 AnnotSV가 위치와 종류만 보고 자동으로 계산합니다. call이 진짜인지(그것은 tier)나 환자의
   표현형은 반영하지 않습니다. 4와 5는 직접 확인하세요. 특히 한 유전자 안의 duplication은 주의가 필요합니다.
+- gnomAD 원본은 표(10 MB)를 만든 뒤 지웁니다. 보관하려면 `config.local.sh`의 `GNOMAD_SITES`에 저장할 파일 경로를 적으세요.
 - 이 열들은 tier를 바꾸지 않습니다.
 - [AnnotSV](https://github.com/lgmgeo/AnnotSV)는 따로 설치하고, 폴더를 `config.local.sh`의 `ANNOTSV`에 적습니다.
 
